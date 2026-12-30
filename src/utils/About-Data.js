@@ -15,6 +15,21 @@ export const skills = [
         link: "https://spring.io/projects/spring-boot"
     },
     {
+        name: "Spring Security",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg",
+        link: "https://spring.io/projects/spring-security"
+    },
+    {
+        name: "REST APIs",
+        icon: "https://cdn.simpleicons.org/fastapi/009688",
+        link: "https://restfulapi.net/"
+    },
+    {
+        name: "Microservices",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg",
+        link: "https://microservices.io/"
+    },
+    {
         name: "React.js",
         icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
         link: "https://react.dev/"
@@ -80,9 +95,49 @@ export const skills = [
         link: "https://kafka.apache.org/documentation/"
     },
     {
+        name: "AWS",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg",
+        link: "https://docs.aws.amazon.com/"
+    },
+    {
+        name: "AWS EC2",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg",
+        link: "https://docs.aws.amazon.com/ec2/"
+    },
+    {
+        name: "Elastic Beanstalk",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg",
+        link: "https://docs.aws.amazon.com/elasticbeanstalk/"
+    },
+    {
+        name: "SQL",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+        link: "https://dev.mysql.com/doc/"
+    },
+    {
+        name: "GitHub Actions",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+        link: "https://docs.github.com/actions"
+    },
+    {
+        name: "JUnit 5",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/junit/junit-original.svg",
+        link: "https://junit.org/"
+    },
+    {
+        name: "Mockito",
+        icon: "/images/rnl-icons/mockito.svg",
+        link: "https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html"
+    },
+    {
         name: "Git",
         icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
         link: "https://git-scm.com/doc"
+    },
+    {
+        name: "GitHub",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+        link: "https://docs.github.com/"
     },
     {
         name: "Android",
@@ -110,6 +165,36 @@ export const skills = [
         link: "https://developer.mozilla.org/en-US/docs/Web/CSS"
     },
     {
+        name: "System Design",
+        icon: "https://cdn.simpleicons.org/diagramsdotnet/F08705",
+        link: "https://www.educative.io/courses/grokking-the-system-design-interview"
+    },
+    {
+        name: "Distributed Systems",
+        icon: "https://cdn.simpleicons.org/apachekafka/231F20",
+        link: "https://martinfowler.com/articles/distributed-systems.html"
+    },
+    {
+        name: "DSA",
+        icon: "https://cdn.simpleicons.org/thealgorithms/00BCB4",
+        link: "https://the-algorithms.com/"
+    },
+    {
+        name: "OOP",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
+        link: "https://docs.oracle.com/javase/tutorial/java/concepts/"
+    },
+    {
+        name: "DBMS",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+        link: "https://www.postgresql.org/docs/"
+    },
+    {
+        name: "Agile/Scrum",
+        icon: "https://cdn.simpleicons.org/jira/0052CC",
+        link: "https://www.atlassian.com/agile"
+    },
+    {
         name: "Stripe",
         icon: "https://cdn.simpleicons.org/stripe/635BFF",
         link: "https://stripe.com/docs"
@@ -118,6 +203,46 @@ export const skills = [
         name: "Zipkin",
         icon: "https://www.vectorlogo.zone/logos/zipkinio/zipkinio-icon.svg",
         link: "https://zipkin.io/"
+    },
+    {
+        name: "IntelliJ IDEA",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/intellij/intellij-original.svg",
+        link: "https://www.jetbrains.com/idea/"
+    },
+    {
+        name: "VS Code",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
+        link: "https://code.visualstudio.com/docs"
+    },
+    {
+        name: "Android Studio",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg",
+        link: "https://developer.android.com/studio"
+    },
+    {
+        name: "Postman",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg",
+        link: "https://www.postman.com/api-documentation-tool/"
+    },
+    {
+        name: "Maven",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg",
+        link: "https://maven.apache.org/guides/"
+    },
+    {
+        name: "Gradle",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gradle/gradle-original.svg",
+        link: "https://docs.gradle.org/"
+    },
+    {
+        name: "Jira",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg",
+        link: "https://www.atlassian.com/software/jira"
+    },
+    {
+        name: "Spring AI",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg",
+        link: "https://spring.io/projects/spring-ai"
     }
 ];
 
@@ -127,10 +252,9 @@ export const experiences = [
         iconBg: "#383E56",
         date: "Jan 2026 - Present",
         points: [
-            "Architecting a high-scale LinkedIn clone using Java, Spring Boot, and Microservices architecture ",
-            "Optimized connection query performance by 40% using Cypher queries in Neo4j compared to traditional SQL ",
-            "Achieved 99.9% service uptime across 5 microservices via self-healing Kubernetes clusters ",
-            "Leveraging Kafka for asynchronous messaging and AWS CI/CD for automated deployment pipelines ",
+            "Building a high-scale LinkedIn-style social network with posts, profiles, and connections.",
+            "Using Java, Spring Boot, Neo4j, Kafka, Docker, Kubernetes, and AWS CI/CD.",
+            "Improving distributed communication, relationship discovery, deployment, and system scalability.",
         ],
     },
     {
@@ -138,10 +262,9 @@ export const experiences = [
         iconBg: "#383E56",
         date: "Nov 2025 - Jan 2026",
         points: [
-            "Engineered a full-stack booking engine featuring an AI-driven pricing model to simulate market fluctuations",
-            "Developed a pricing algorithm processing 1,000+ data points per second, reducing manual overhead by 30% ",
-            "Implemented secure authentication via Spring Security (JWT) and integrated Stripe API for payments ",
-            "Completed intensive certification in production-grade backend development, including Spring AI (RAG/LLM) ",
+            "Developed a full-stack booking platform with dynamic pricing and AI-assisted recommendations.",
+            "Built with Spring Boot, Spring AI, Spring Security, JWT, React, PostgreSQL, and Stripe.",
+            "Simplified booking decisions, secure payments, and automated user-facing workflows.",
         ],
     },
     {
@@ -149,10 +272,9 @@ export const experiences = [
         iconBg: "#383E56",
         date: "June 2025 - Sept 2025",
         points: [
-            "Created a centralized University Management System handling 5,000+ records with zero lag ",
-            "Improved data retrieval speed by 25% through custom SQL indexing and JDBC connectivity ",
-            "Built an advanced financial calculator handling nested expressions (10 levels deep) with <10ms response time ",
-            "Utilized Stacks and HashSets for complex expression parsing and real-time currency conversion via APIs ",
+            "Created university and financial management systems for academic and calculation workflows.",
+            "Developed with Java, JavaFX, JDBC, MySQL, SQL, Stacks, and HashSets.",
+            "Centralized records, improved data retrieval, and automated complex calculations.",
         ],
     },
 ];

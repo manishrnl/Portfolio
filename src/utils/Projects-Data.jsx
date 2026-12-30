@@ -2,7 +2,10 @@ import React from "react";
 
 export const projects = [
     {
-        title: "💰 Money Manager Full Stack",
+        title: "Money Manager Full Stack",
+        icon: "💰",
+        category: "Full-Stack Finance",
+        outcome: "A complete finance workflow with authentication, dashboards, transactions, and containerized deployment.",
         description: (
             <div className="font-description space-y-3 text-base leading-7 text-gray-600 md:text-lg">
                 <p>
@@ -43,7 +46,10 @@ export const projects = [
         technologies: ["Spring Boot", "React", "PostgreSQL", "Tailwind CSS", "JWT", "Redis", "Docker"],
     },
     {
-        title: "🏡 Airbnb Full Stack Clone",
+        title: "Airbnb Full Stack Clone",
+        icon: "🏡",
+        category: "Travel Booking",
+        outcome: "A practical booking experience covering listings, authentication, reservations, and responsive presentation.",
         description: (
             <div className="font-description space-y-3 text-base leading-7 text-gray-600 md:text-lg">
                 <p>
@@ -81,7 +87,10 @@ export const projects = [
         technologies: ["Spring Boot", "React", "PostgreSQL", "Tailwind CSS", "JWT", "Docker"],
     },
     {
-        title: "🔗 Industry-Level Microservice Template",
+        title: "Industry-Level Microservice Template",
+        icon: "🧩",
+        category: "Backend Platform",
+        outcome: "A reusable service foundation for teams that need security, messaging, storage, payments, and observability.",
         description: (
             <div className="font-description space-y-3 text-base leading-7 text-gray-600 md:text-lg">
                 <p>
@@ -122,7 +131,10 @@ export const projects = [
         technologies: ["Spring Boot", "React", "Kafka", "Redis", "PostgreSQL", "Docker", "Kubernetes", "Zipkin"],
     },
     {
-        title: "🔗 LinkedIn Enterprise Microservices",
+        title: "LinkedIn Enterprise Microservices",
+        icon: "🔗",
+        category: "Distributed System",
+        outcome: "A distributed system example for event messaging, graph relationships, tracing, and container orchestration.",
         description: (
             <div className="font-description space-y-3 text-base leading-7 text-gray-600 md:text-lg">
                 <p>
@@ -154,7 +166,10 @@ export const projects = [
         technologies: ["Spring Boot", "Kafka", "Kubernetes", "Docker", "Neo4J", "Zipkin"],
     },
     {
-        title: "🏦 Complete University Management System",
+        title: "Complete University Management System",
+        icon: "🎓",
+        category: "Desktop Administration",
+        outcome: "A role-based desktop platform that brings academic administration, reporting, fees, and records into one workflow.",
         description: (
             <div className="font-description space-y-3 text-base leading-7 text-gray-600 md:text-lg">
                 <p>
@@ -188,7 +203,10 @@ export const projects = [
         technologies: ["JavaFX", "FXML", "MySQL", "JDBC", "Maven"],
     },
     {
-        title: "📘 School Attendance Management System",
+        title: "School Attendance Management System",
+        icon: "📘",
+        category: "Education System",
+        outcome: "A focused desktop tool for student records, staff roles, attendance entry, and report generation.",
         description: (
             <div className="font-description space-y-3 text-base leading-7 text-gray-600 md:text-lg">
                 <p>
@@ -219,7 +237,10 @@ export const projects = [
         technologies: ["JavaFX", "MySQL", "FXML", "CSS"],
     },
     {
-        title: "🌐 Portfolio Website",
+        title: "Portfolio Website",
+        icon: "🌐",
+        category: "Personal Brand",
+        outcome: "A personal brand platform that presents engineering work, resume evidence, and contact paths clearly.",
         description: (
             <div className="font-description space-y-3 text-base leading-7 text-gray-600 md:text-lg">
                 <p>
@@ -251,7 +272,10 @@ export const projects = [
         technologies: ["React.js", "Framer Motion", "Tailwind CSS", "Bootstrap"],
     },
     {
-        title: "🧮 Advanced Multi-Mode Calculator",
+        title: "Advanced Multi-Mode Calculator",
+        icon: "🧮",
+        category: "Desktop Utility",
+        outcome: "A flexible calculator that supports standard, scientific, memory, and unit conversion workflows.",
         description: (
             <div className="font-description space-y-3 text-base leading-7 text-gray-600 md:text-lg">
                 <p>
@@ -280,7 +304,10 @@ export const projects = [
         technologies: ["JavaFX", "OOP", "FXML", "CSS"],
     },
     {
-        title: "🏦 Bank Management System",
+        title: "Bank Management System",
+        icon: "🏦",
+        category: "Desktop Banking",
+        outcome: "A Java desktop application that demonstrates account management and ATM-style transaction flows.",
         description: (
             <div className="font-description space-y-3 text-base leading-7 text-gray-600 md:text-lg">
                 <p>
@@ -308,7 +335,10 @@ export const projects = [
         technologies: ["Java", "Swing", "OOP", "Event Handling"],
     },
     {
-        title: "🎮 Tic Tac Toe (PvP + AI)",
+        title: "Tic Tac Toe (PvP + AI)",
+        icon: "🎮",
+        category: "Strategy Game",
+        outcome: "An interactive JavaFX game with two-player and heuristic AI modes.",
         description: (
             <div className="font-description space-y-3 text-base leading-7 text-gray-600 md:text-lg">
                 <p>
@@ -336,7 +366,10 @@ export const projects = [
         technologies: ["JavaFX", "AI Logic", "FXML", "CSS"],
     },
     {
-        title: "✊ Rock Paper Scissors Game",
+        title: "Rock Paper Scissors Game",
+        icon: "✊",
+        category: "Casual Game",
+        outcome: "A compact JavaFX game with animated choices and competitive score tracking.",
         description: (
             <div className="font-description space-y-3 text-base leading-7 text-gray-600 md:text-lg">
                 <p>

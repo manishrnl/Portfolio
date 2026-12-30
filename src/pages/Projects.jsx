@@ -1,8 +1,62 @@
 import { AnimatePresence, motion } from "framer-motion";
 import React, { useCallback, useEffect, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, Download, ExternalLink, Plus, Sparkles, X } from "lucide-react";
+import {
+    ArrowRight,
+    Blocks,
+    Calculator,
+    ChevronLeft,
+    ChevronRight,
+    Cloud,
+    Database,
+    Download,
+    ExternalLink,
+    Gamepad2,
+    Globe2,
+    GraduationCap,
+    HandFist,
+    House,
+    Landmark,
+    Layers3,
+    Network,
+    Palette,
+    Plus,
+    School,
+    ShieldCheck,
+    Sparkles,
+    WalletCards,
+    X,
+} from "lucide-react";
 import { DiGithubBadge } from "react-icons/di";
 import { projects } from "../utils/Projects-Data.jsx";
+
+const technologyIcons = {
+    "Spring Boot": "🍃",
+    React: "⚛️",
+    "React.js": "⚛️",
+    PostgreSQL: "🐘",
+    "Tailwind CSS": "🎨",
+    JWT: "🔐",
+    Redis: "🔴",
+    Docker: "🐳",
+    Kafka: "📨",
+    Kubernetes: "☸️",
+    Zipkin: "🔎",
+    Neo4J: "🧠",
+    JavaFX: "☕",
+    FXML: "🧩",
+    MySQL: "🐬",
+    JDBC: "🔌",
+    Maven: "📦",
+    CSS: "🎨",
+    "Framer Motion": "✨",
+    Bootstrap: "🅱️",
+    OOP: "🧱",
+    "AI Logic": "🤖",
+    "UI Design": "🖌️",
+    Java: "☕",
+    Swing: "🪟",
+    "Event Handling": "⚡",
+};
 
 const Projects = () => {
     const [visibleCount, setVisibleCount] = useState(3);
@@ -68,7 +122,7 @@ const Projects = () => {
         };
     }, [viewerImages, nextImage, prevImage]);
     return (
-       <section id="projects" className="relative min-h-screen bg-gray-200 pt-16 transition-colors duration-300 dark:bg-zinc-950">
+       <section id="projects" className="compact-page relative min-h-screen bg-gray-200 pt-10 transition-colors duration-300 dark:bg-zinc-950">
             {/* Image Viewer Overlay */}
             <AnimatePresence>
                 {viewerImages && (
@@ -80,6 +134,8 @@ const Projects = () => {
                         onClick={closeViewer}
                     >
                         <button
+                            type="button"
+                            aria-label="Close image viewer"
                             onClick={(e) => {
                                 e.stopPropagation();
                                 closeViewer();
@@ -92,12 +148,16 @@ const Projects = () => {
                         {viewerImages.length > 1 && (
                             <div className="absolute inset-0 flex items-center justify-between px-6 pointer-events-none">
                                 <button
+                                    type="button"
+                                    aria-label="View previous project image"
                                     className="pointer-events-auto transition-colors hidden md:block"
                                     onClick={prevImage}
                                 >
                                     <ChevronLeft size={48} className="text-green-900 hover:text-green-600" />
                                 </button>
                                 <button
+                                    type="button"
+                                    aria-label="View next project image"
                                     className="pointer-events-auto transition-colors hidden md:block"
                                     onClick={nextImage}
                                 >
@@ -137,12 +197,13 @@ const Projects = () => {
             </AnimatePresence>
 
             {/* Header - Reduced scale for 100% zoom */}
-            <div className="py-16 px-6 max-w-6xl mx-auto text-center">
+            <div className="py-10 px-6 max-w-5xl mx-auto text-center">
                 <motion.h2
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="font-display mb-5 text-[40px] font-bold leading-tight text-gray-900 dark:text-zinc-50 md:text-5xl"
+                    transition={{duration: 0.55, ease: [0.22, 1, 0.36, 1]}}
+                    className="compact-page-title font-display mb-4 text-[36px] font-bold leading-tight text-gray-900 dark:text-zinc-50 md:text-[44px]"
                 >
                     {"{Production Builds}"}
                     <span className="bg-gradient-to-r from-blue-600 via-fuchsia-600 to-yellow-500 bg-clip-text text-transparent drop-shadow-[0_0_14px_rgba(124,77,255,0.35)]">
@@ -154,19 +215,19 @@ const Projects = () => {
                     "From system architecture to user experience—engineered for
                     scalability."
                 </p>
-                <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-gray-600 dark:text-zinc-300 md:text-lg">
-                    These projects show the way I think through software: start with a real
-                    workflow, design the data and services, secure the core actions, then polish
-                    the interface with screenshots, deployment links, and source code for review.
+                <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-zinc-300 md:text-base">
+                    Each project covers a real workflow, the data and service design, security,
+                    screenshots, deployment, and source code for review.
                 </p>
-                <div className="mt-8 grid grid-cols-1 gap-3 text-left sm:grid-cols-3">
+                <div className="mt-5 grid grid-cols-1 gap-3 text-left sm:grid-cols-3">
                     {[
-                        "Production-minded backend architecture",
-                        "Real screenshots for every important workflow",
-                        "Clear technology choices and source links",
+                        {icon: "🏗️", text: "Production-minded backend architecture"},
+                        {icon: "📸", text: "Real screenshots for every important workflow"},
+                        {icon: "🔗", text: "Clear technology choices and source links"},
                     ].map((item) => (
-                        <div key={item} className="font-brand rounded-2xl border border-gray-100 bg-white/70 px-4 py-3 text-sm text-gray-700 shadow-sm transition-all duration-500 ease-out hover:-translate-y-2 hover:translate-x-1 hover:bg-blue-50 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:bg-zinc-800">
-                            {item}
+                        <div key={item.text} className="font-brand flex items-center gap-2 rounded-xl border border-gray-100 bg-white/70 px-3 py-2.5 text-sm text-gray-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200">
+                            <span aria-hidden="true" className="text-base">{item.icon}</span>
+                            {item.text}
                         </div>
                     ))}
                 </div>
@@ -177,10 +238,10 @@ const Projects = () => {
                 {projects.slice(0, visibleCount).map((p, idx) => (
                     <div
                         key={idx}
-                        className={`w-full py-16 border-t border-gray-300 transition-colors duration-300 dark:border-zinc-800 ${idx % 2 === 0 ? "bg-white/40 dark:bg-zinc-900/40" : "bg-transparent"}`}
+                        className={`w-full py-10 border-t border-gray-300 transition-colors duration-300 dark:border-zinc-800 ${idx % 2 === 0 ? "bg-white/40 dark:bg-zinc-900/40" : "bg-transparent"}`}
                     >
                         <div
-                            className={`max-w-[85%] mx-auto px-6 flex flex-col ${idx % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"} gap-12 items-center`}
+                            className={`mx-auto w-[86%] max-w-[1280px] px-0 flex flex-col ${idx % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"} gap-7 items-center`}
                         >
                             {/* Image Showcase */}
                             <div className="w-full lg:w-1/2 space-y-4 rounded-[2rem] p-2 transition-all duration-500 ease-out hover:-translate-y-2 hover:translate-x-1 hover:bg-white/45 dark:hover:bg-zinc-900/55">
@@ -197,7 +258,7 @@ const Projects = () => {
                                         alt={p.title}
                                         loading={idx === 0 ? "eager" : "lazy"}
                                         decoding="async"
-                                        className="relative w-full h-[320px] object-cover rounded-[1.5rem] shadow-xl border-2 border-white transition-all duration-500 group-hover:-translate-y-1 dark:border-zinc-800"
+                                        className="relative w-full h-[220px] object-cover rounded-2xl shadow-lg border border-white transition-all duration-500 group-hover:-translate-y-1 dark:border-zinc-800"
                                     />
                                 </motion.div>
 
@@ -212,7 +273,7 @@ const Projects = () => {
                                             onClick={() =>
                                                 openViewer(p.images, i + 1)
                                             }
-                                            className="h-16 w-28 flex-shrink-0 object-cover rounded-xl border border-white shadow-sm hover:border-blue-600 cursor-pointer transition-all duration-500 ease-out hover:-translate-y-1 hover:translate-x-1 dark:border-zinc-800 dark:hover:border-yellow-400"
+                                            className="h-12 w-24 flex-shrink-0 object-cover rounded-lg border border-white shadow-sm hover:border-blue-600 cursor-pointer transition-colors dark:border-zinc-800 dark:hover:border-yellow-400"
                                         />
                                     ))}
                                 </div>
@@ -223,25 +284,52 @@ const Projects = () => {
                                 <motion.div
                                     initial={{
                                         opacity: 0,
-                                        x: idx % 2 === 0 ? 30 : -30,
+                                        y: 12,
                                     }}
-                                    whileInView={{ opacity: 1, x: 0 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
+                                    transition={{duration: 0.55, ease: [0.22, 1, 0.36, 1]}}
                                 >
-                                    <h3 className="font-subheading mb-4 text-2xl tracking-tight text-gray-950 dark:text-zinc-50 md:text-3xl">
-                                        {p.title}
-                                    </h3>
+                                    <div className="mb-3 flex items-start gap-3">
+                                        <span
+                                            aria-hidden="true"
+                                            className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-yellow-200 bg-yellow-50 text-xl shadow-sm dark:border-yellow-500/20 dark:bg-yellow-500/10"
+                                        >
+                                            {p.icon}
+                                        </span>
+                                        <div>
+                                            {p.category && (
+                                                <p className="font-brand mb-1 text-xs uppercase tracking-[0.16em] text-blue-600 dark:text-yellow-300">
+                                                    {p.category}
+                                                </p>
+                                            )}
+                                            <h3 className="font-subheading mb-0 text-xl tracking-tight text-gray-950 dark:text-zinc-50 md:text-2xl">
+                                                {p.title}
+                                            </h3>
+                                        </div>
+                                    </div>
 
-                                    <div className="mb-6 rounded-2xl text-base leading-relaxed text-gray-700 transition-all duration-500 ease-out hover:-translate-y-1 hover:translate-x-1 md:text-lg">
+                                    <div className="mb-4 rounded-xl text-sm leading-relaxed text-gray-700 md:text-base">
                                         {p.description}
                                     </div>
 
-                                    <div className="flex flex-wrap gap-2 mb-8 rounded-2xl transition-all duration-500 ease-out hover:-translate-y-1 hover:translate-x-1">
+                                    {p.outcome && (
+                                        <div className="mb-4 rounded-xl border border-blue-100 bg-blue-50/70 px-3 py-2 dark:border-blue-500/20 dark:bg-blue-500/10">
+                                            <p className="font-brand mb-1 text-xs uppercase tracking-[0.16em] text-blue-700 dark:text-blue-300">
+                                                <span aria-hidden="true" className="mr-1.5">🎯</span>
+                                                Project outcome
+                                            </p>
+                                            <p className="mb-0 text-sm leading-relaxed text-gray-700 dark:text-zinc-200">{p.outcome}</p>
+                                        </div>
+                                    )}
+
+                                    <div className="flex flex-wrap gap-2 mb-5">
                                         {p.technologies.map((tech, i) => (
                                             <span
                                                 key={i}
                                                 className="font-brand rounded-full border border-gray-400 bg-gray-50 px-3 py-1.5 text-sm uppercase text-gray-800 transition-colors hover:bg-yellow-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-yellow-400 dark:hover:text-zinc-950"
                                             >
+                                                <span aria-hidden="true" className="mr-1.5">{technologyIcons[tech] || "🔧"}</span>
                                                 {tech}
                                             </span>
                                         ))}
@@ -305,6 +393,7 @@ const Projects = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         whileHover={{ scale: 1.04 }}
                         whileTap={{ scale: 0.95 }}
+                        transition={{duration: 1, ease: "easeOut"}}
                         onClick={handleLoadMore}
                         className="font-brand group relative flex items-center gap-3 overflow-hidden !rounded-full border border-white/70 bg-gradient-to-r from-[#7c4dff] via-blue-600 to-yellow-400 px-8 py-3.5 text-white shadow-[0_18px_45px_rgba(124,77,255,0.25)] transition-all duration-500 ease-out hover:-translate-y-2 hover:translate-x-1 hover:shadow-[0_22px_60px_rgba(124,77,255,0.35)] dark:border-zinc-700"
                     >

@@ -1,15 +1,16 @@
 # Manish Kumar Portfolio
 
-A premium, responsive developer portfolio built with React, Vite, Tailwind CSS, Framer Motion, and React Router. It showcases backend-focused full-stack projects, resume details, contact options, and a dark/light theme experience.
+A premium, responsive developer portfolio built with React, Vite, Tailwind CSS, Framer Motion, and React Router. It showcases backend-focused full-stack projects, resume details, contact options, a branded RNL identity, and multiple refined color themes.
 
 ## Highlights
 
 - Full-width responsive header with profile identity, centered navigation, and top-right theme toggle
-- Dark and light mode support across portfolio pages
+- Light, Dark, Sakura, Aurora, Forest, and Sunset themes
+- Persistent theme selection and theme-aware RNL navbar branding
 - Route-level lazy loading for faster initial page load
 - Project showcase with screenshot gallery, image viewer, live links, GitHub links, and source downloads
 - Rich resume preview with skills, strengths, and project highlights
-- Contact page with direct channels, map embed, and FormSubmit integration
+- Contact page with direct channels and a Netlify serverless email function
 - Mobile-first layout using Tailwind CSS utilities
 
 ## Tech Stack
@@ -57,7 +58,8 @@ src/
   components/    Shared UI such as NavBar, Footer, Motto
   pages/         Route pages for Home, About, Projects, Contact, Resume
   utils/         Portfolio data, project data, and resume link
-public/images/  Portfolio and project screenshots
+public/images/  Portfolio, project, and RNL logo assets
+netlify/functions/  Serverless contact email handler
 ```
 
 ## Author

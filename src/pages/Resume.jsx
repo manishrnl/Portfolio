@@ -1,67 +1,60 @@
 import React, {useEffect} from "react";
 import {motion} from "framer-motion";
 import {
+    Award,
+    BriefcaseBusiness,
+    Building2,
     CheckCircle2,
     Code2,
     Database,
     Download,
     ExternalLink,
     Layers3,
-    Rocket,
+    LayoutDashboard,
+    Network,
     ServerCog,
     ShieldCheck,
     Sparkles,
+    Target,
 } from "lucide-react";
 import {ResumeDownloadLink, ResumeLink} from "../utils/Resume-Data.js";
+import {skills} from "../utils/About-Data.js";
 
-const quickStats = [
-    {label: "Core Stack", value: "Java + Spring"},
-    {label: "Frontend", value: "React + Tailwind"},
-    {label: "Systems", value: "APIs + Data"},
-    {label: "Focus", value: "SDE Roles"},
+const quickInfo = [
+    {label: "Core", value: "Java + Spring", Icon: Code2},
+    {label: "Frontend", value: "React + Tailwind", Icon: LayoutDashboard},
+    {label: "Systems", value: "APIs + Data", Icon: Network},
+    {label: "Goal", value: "Backend SDE", Icon: Target},
 ];
 
-const skillGroups = [
-    {title: "Languages", detail: "Java, Python, SQL, C++, JavaScript", Icon: Code2},
-    {title: "Backend", detail: "Spring Boot 3, Spring Security, Spring AI, REST APIs, JWT", Icon: ServerCog},
-    {title: "Data Layer", detail: "PostgreSQL, MySQL, MongoDB, Neo4j, Redis, indexing, query tuning", Icon: Database},
-    {title: "Delivery", detail: "Docker, Kafka, Kubernetes basics, Zipkin, Git, deployment workflows", Icon: Layers3},
+const profileStrengths = [
+    {label: "Spring Boot APIs", Icon: ServerCog},
+    {label: "Database-backed systems", Icon: Database},
+    {label: "React dashboards", Icon: LayoutDashboard},
 ];
 
-const resumeHighlights = [
-    "Built full-stack finance and booking systems with secure authentication, dashboards, and responsive React interfaces.",
-    "Designed microservice-style backend flows using Spring Boot, Kafka, Docker, Neo4j, and distributed tracing concepts.",
-    "Optimized social graph style connection queries by 40% using Cypher queries and graph database modeling.",
-    "Created JavaFX desktop systems for university, attendance, banking, and calculator workflows with role-based screens.",
+const coreSkills = [
+    {title: "Languages", names: ["Java", "Python", "SQL", "C++", "JavaScript"], Icon: Code2},
+    {title: "Backend", names: ["Spring Boot", "Spring Security", "Spring AI", "REST APIs", "JWT"], Icon: ServerCog},
+    {title: "Data", names: ["PostgreSQL", "MySQL", "MongoDB", "Neo4j", "Redis"], Icon: Database},
+    {title: "Delivery", names: ["Docker", "Kafka", "Kubernetes", "Zipkin", "Git"], Icon: Layers3},
 ];
 
-const focusAreas = [
-    {
-        title: "Backend Architecture",
-        text: "Service boundaries, clean REST contracts, authentication, validation, and code that remains readable when features grow.",
-    },
-    {
-        title: "Database Thinking",
-        text: "Schema choices, indexes, transaction flow, query patterns, and practical performance decisions for real workflows.",
-    },
-    {
-        title: "Product Presentation",
-        text: "Responsive screens, useful documentation, fast navigation, and clear project storytelling for recruiters and reviewers.",
-    },
-];
-
-const projectCards = [
+const projectHighlights = [
     {
         title: "Money Manager",
-        desc: "Full-stack finance tracking with Spring Boot, React, PostgreSQL, Redis, JWT security, Docker, and clean dashboard flows.",
+        detail: "Finance tracking with secure authentication and real-time dashboards.",
+        Icon: LayoutDashboard,
     },
     {
         title: "LinkedIn Microservices",
-        desc: "Distributed backend concepts using Kafka, Kubernetes, Neo4j, Docker, service communication, and tracing fundamentals.",
+        detail: "Distributed social network using Kafka, Neo4j, Docker, and Kubernetes.",
+        Icon: Network,
     },
     {
         title: "University System",
-        desc: "Large JavaFX desktop platform with multi-role screens, JDBC, MySQL, attendance, fee, marks, and reporting workflows.",
+        detail: "JavaFX platform for roles, attendance, fees, marks, and reporting.",
+        Icon: Building2,
     },
 ];
 
@@ -72,222 +65,260 @@ const Resume = () => {
     }, []);
 
     return (
-        <section className="relative min-h-screen overflow-hidden bg-gray-100 px-0 py-12 pt-28 text-gray-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-100">
-            <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-                <div className="absolute -left-24 top-24 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl dark:bg-blue-500/15"></div>
-                <div className="absolute right-[-8%] top-44 h-96 w-96 rounded-full bg-fuchsia-500/10 blur-3xl dark:bg-fuchsia-500/15"></div>
-                <div className="absolute bottom-10 left-1/3 h-72 w-72 rounded-full bg-yellow-400/10 blur-3xl dark:bg-yellow-400/15"></div>
-                <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.035)_1px,transparent_1px)] bg-[size:34px_34px] opacity-45 dark:bg-[linear-gradient(rgba(255,255,255,0.055)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.055)_1px,transparent_1px)]"></div>
+        <section className="compact-page relative min-h-screen overflow-hidden bg-gray-100 px-0 py-8 pt-24 text-gray-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-100">
+            <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                <div className="absolute -left-24 top-24 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl"/>
+                <div className="absolute right-[-8%] top-32 h-80 w-80 rounded-full bg-fuchsia-500/10 blur-3xl"/>
             </div>
 
-            <div className="relative z-10 mx-auto w-[90%] max-w-[1500px]">
-                <div className="mb-10 text-center">
-                    <h1 className="font-display mx-auto mb-5 max-w-5xl text-[40px] font-bold leading-tight text-gray-900 dark:text-zinc-50 md:text-5xl">
+            <div className="relative z-10 mx-auto w-[86%] max-w-[1280px]">
+                <div className="mb-6 text-center">
+                    <h1 className="font-display mb-3 text-[36px] font-bold leading-tight text-gray-900 dark:text-zinc-50 md:text-[44px]">
                         {"{Career Profile}"}
-                        <span className="bg-gradient-to-r from-blue-600 via-fuchsia-600 to-yellow-500 bg-clip-text text-transparent drop-shadow-[0_0_14px_rgba(124,77,255,0.35)]">
-                            {" "}Resume Snapshot{" "}
+                        <span className="bg-gradient-to-r from-blue-600 via-fuchsia-600 to-yellow-500 bg-clip-text text-transparent">
+                            {" "}Resume Snapshot
                         </span>
-                        <span className="text-blue-600 dark:text-yellow-300">{"</>"}</span>
                     </h1>
-                    <p className="mx-auto max-w-4xl text-base leading-relaxed text-gray-600 dark:text-zinc-300 md:text-lg">
-                        A recruiter-friendly overview of my software engineering profile: backend systems,
-                        Spring Boot APIs, database design, React interfaces, and deployment-minded project work.
+                    <p className="mx-auto max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-zinc-300">
+                        Backend-focused full-stack developer building practical Java, Spring Boot, database,
+                        and React projects.
                     </p>
                 </div>
 
-                <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-                    {quickStats.map((item) => (
-                        <div
-                            key={item.label}
-                            className="rounded-2xl border border-white/80 bg-white/75 p-4 shadow-sm backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-1 hover:translate-x-1 hover:bg-blue-50 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900/75 dark:hover:bg-zinc-800"
-                        >
-                            <p className="font-brand mb-1 text-sm uppercase tracking-[0.18em] text-gray-500 dark:text-zinc-400">
-                                {item.label}
-                            </p>
-                            <p className="font-subheading mb-0 bg-gradient-to-r from-blue-600 via-fuchsia-600 to-yellow-500 bg-clip-text text-lg text-transparent">
-                                {item.value}
-                            </p>
+                <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+                    {quickInfo.map(({label, value, Icon}) => (
+                        <div key={label} className="flex items-center gap-3 rounded-xl border border-white/80 bg-white/75 p-3 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/75">
+                            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-300">
+                                <Icon size={17}/>
+                            </span>
+                            <div>
+                                <p className="font-brand mb-0.5 text-[10px] uppercase tracking-[0.14em] text-gray-500 dark:text-zinc-400">{label}</p>
+                                <p className="font-subheading mb-0 text-sm text-gray-900 dark:text-zinc-100">{value}</p>
+                            </div>
                         </div>
                     ))}
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 xl:grid-cols-[0.82fr_1.25fr_0.95fr]">
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-[0.85fr_1.15fr]">
                     <motion.aside
-                        initial={{opacity: 0, y: 26}}
+                        initial={{opacity: 0, y: 20}}
                         animate={{opacity: 1, y: 0}}
-                        transition={{duration: 0.65}}
-                        className="rounded-[2rem] border border-white/80 bg-white/80 p-6 shadow-xl backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 hover:translate-x-1 dark:border-zinc-800 dark:bg-zinc-900/85 dark:hover:bg-zinc-800"
+                        className="rounded-2xl border border-white/80 bg-white/80 p-5 shadow-lg dark:border-zinc-800 dark:bg-zinc-900/85"
                     >
-                        <div className="mb-6 flex items-center gap-4">
-                            <span className="rounded-full bg-gradient-to-r from-blue-500 via-fuchsia-500 to-yellow-400 p-[3px] shadow-lg">
-                                <img
-                                    src="/images/Manish.png"
-                                    alt="Manish Kumar"
-                                    className="h-20 w-20 rounded-full object-cover"
-                                    loading="eager"
-                                    decoding="async"
-                                />
+                        <div className="mb-4 flex items-center gap-3">
+                            <span className="rounded-full bg-gradient-to-r from-blue-500 via-fuchsia-500 to-yellow-400 p-[3px]">
+                                <img src="/images/Manish.png" alt="Manish Kumar" className="h-16 w-16 rounded-full object-cover"/>
                             </span>
-                            <span className="font-brand rounded-full border border-green-200 bg-green-50 px-3 py-1 text-sm text-green-700 dark:border-green-500/30 dark:bg-green-500/10 dark:text-green-300">
-                                Open to Backend SDE roles
-                            </span>
+                            <div>
+                                <h2 className="font-subheading mb-1 text-xl text-gray-950 dark:text-zinc-50">Manish Kumar</h2>
+                                <p className="font-brand mb-0 text-xs text-blue-700 dark:text-blue-300">Backend SDE Aspirant</p>
+                            </div>
                         </div>
-
-                        <h2 className="font-subheading mb-3 text-2xl tracking-tight text-gray-950 dark:text-zinc-50">
-                            Manish Kumar
-                        </h2>
-                        <p className="font-brand mb-5 bg-gradient-to-r from-blue-600 via-fuchsia-600 to-yellow-500 bg-clip-text text-sm text-transparent">
-                            Software Development Engineer Aspirant
+                        <p className="mb-4 text-xs leading-relaxed text-gray-600 dark:text-zinc-300">
+                            Backend developer building secure APIs and complete full-stack workflows.
                         </p>
-                        <p className="mb-6 text-base leading-relaxed text-gray-600 dark:text-zinc-300">
-                            Backend-focused full-stack developer who turns learning into shipped projects.
-                            I care about clean APIs, reliable data flow, readable code, and interfaces that
-                            make the technical work easy to understand.
-                        </p>
-
-                        <div className="space-y-3">
-                            {["Java ecosystem", "Spring Boot APIs", "React dashboards", "Database-backed systems"].map((item) => (
-                                <div
-                                    key={item}
-                                    className="font-brand flex items-center gap-3 rounded-2xl border border-gray-100 bg-gray-50 px-4 py-3 text-sm text-gray-700 transition-all duration-500 ease-out hover:-translate-y-1 hover:translate-x-1 hover:bg-blue-50 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-200 dark:hover:bg-zinc-900"
-                                >
-                                    <CheckCircle2 size={17} className="shrink-0 text-green-600 dark:text-green-400"/>
-                                    {item}
+                        <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-1">
+                            {profileStrengths.map(({label, Icon}) => (
+                                <div key={label} className="flex items-center gap-2 rounded-xl border border-gray-100 bg-gray-50 px-3 py-2 text-sm text-gray-700 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-200">
+                                    <Icon size={16} className="text-blue-600 dark:text-blue-300"/>
+                                    {label}
                                 </div>
                             ))}
                         </div>
                     </motion.aside>
 
                     <motion.article
-                        initial={{opacity: 0, y: 26}}
+                        initial={{opacity: 0, y: 20}}
                         animate={{opacity: 1, y: 0}}
-                        transition={{duration: 0.65, delay: 0.08}}
-                        className="rounded-[2rem] border border-white/80 bg-white/80 p-6 shadow-xl backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 hover:translate-x-1 dark:border-zinc-800 dark:bg-zinc-900/85 dark:hover:bg-zinc-800 md:p-8"
+                        transition={{delay: 0.06}}
+                        className="rounded-2xl border border-white/80 bg-white/80 p-5 shadow-lg dark:border-zinc-800 dark:bg-zinc-900/85"
                     >
-                        <div className="font-brand mb-6 inline-flex items-center gap-2 rounded-full border border-yellow-200 bg-yellow-50 px-4 py-2 text-sm uppercase tracking-[0.16em] text-yellow-800 dark:border-yellow-500/30 dark:bg-yellow-500/10 dark:text-yellow-300">
-                            <Sparkles size={15}/>
-                            Professional Summary
+                        <div className="mb-4 flex items-center gap-2">
+                            <span className="grid h-9 w-9 place-items-center rounded-xl bg-yellow-50 text-yellow-700 dark:bg-yellow-500/10 dark:text-yellow-300">
+                                <Sparkles size={17}/>
+                            </span>
+                            <h2 className="font-subheading mb-0 text-lg text-gray-950 dark:text-zinc-50">Professional Summary</h2>
                         </div>
-                        <h2 className="font-subheading mb-5 text-2xl leading-tight text-gray-950 dark:text-zinc-50 md:text-3xl">
-                            Backend systems, clean interfaces, and project execution in one profile.
-                        </h2>
-                        <p className="mb-5 text-base leading-relaxed text-gray-700 dark:text-zinc-300 md:text-lg">
-                            My resume is built around practical software delivery. I work with Java,
-                            Spring Boot, databases, authentication, React, and Tailwind CSS to create
-                            projects that show complete workflows rather than isolated demos.
+                        <p className="mb-4 text-xs leading-relaxed text-gray-700 dark:text-zinc-300">
+                            Java and Spring Boot developer focused on APIs, databases, authentication,
+                            microservices, Docker, and practical React interfaces.
                         </p>
-                        <p className="mb-8 text-base leading-relaxed text-gray-700 dark:text-zinc-300">
-                            I focus on understanding the full path of a feature: request design,
-                            validation, service logic, persistence, security, deployment readiness,
-                            documentation, and the final screen a user interacts with.
-                        </p>
-
-                        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                            {focusAreas.map((area) => (
-                                <div
-                                    key={area.title}
-                                    className="rounded-2xl border border-gray-100 bg-gray-50 p-4 transition-all duration-500 ease-out hover:-translate-y-1 hover:translate-x-1 hover:bg-blue-50 dark:border-zinc-800 dark:bg-zinc-950/60 dark:hover:bg-zinc-900"
-                                >
-                                    <h3 className="font-subheading mb-2 text-base text-blue-700 dark:text-yellow-300">
-                                        {area.title}
-                                    </h3>
-                                    <p className="mb-0 text-sm leading-relaxed text-gray-600 dark:text-zinc-300">
-                                        {area.text}
-                                    </p>
+                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            {[
+                                {label: "Clean REST design", Icon: ServerCog},
+                                {label: "Database-first thinking", Icon: Database},
+                                {label: "Production-ready delivery", Icon: ShieldCheck},
+                                {label: "Recruiter-friendly projects", Icon: BriefcaseBusiness},
+                            ].map(({label, Icon}) => (
+                                <div key={label} className="flex items-center gap-2 rounded-xl border border-gray-100 bg-gray-50 px-3 py-2 text-sm text-gray-700 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-200">
+                                    <CheckCircle2 size={15} className="text-green-600 dark:text-green-400"/>
+                                    <Icon size={14} className="text-blue-600 dark:text-blue-300"/>
+                                    {label}
                                 </div>
                             ))}
                         </div>
                     </motion.article>
-
-                    <motion.aside
-                        initial={{opacity: 0, y: 26}}
-                        animate={{opacity: 1, y: 0}}
-                        transition={{duration: 0.65, delay: 0.16}}
-                        className="rounded-[2rem] border border-white/80 bg-white/80 p-6 shadow-xl backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 hover:translate-x-1 dark:border-zinc-800 dark:bg-zinc-900/85 dark:hover:bg-zinc-800"
-                    >
-                        <div className="mb-5 flex items-center gap-2">
-                            <Rocket className="text-blue-600 dark:text-yellow-300" size={22}/>
-                                <h2 className="font-subheading mb-0 text-2xl text-gray-950 dark:text-zinc-50">
-                                Impact Signals
-                            </h2>
-                        </div>
-                        <ul className="space-y-4">
-                            {resumeHighlights.map((item) => (
-                                <li key={item} className="flex gap-3 text-sm leading-relaxed text-gray-600 dark:text-zinc-300">
-                                    <ShieldCheck size={18} className="mt-0.5 shrink-0 text-green-600 dark:text-green-400"/>
-                                    <span>{item}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </motion.aside>
                 </div>
 
-                <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-                    {skillGroups.map(({title, detail, Icon}) => (
-                        <article
-                            key={title}
-                            className="group rounded-[1.5rem] border border-white/80 bg-white/75 p-5 shadow-sm backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 hover:translate-x-1 hover:bg-blue-50 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900/75 dark:hover:bg-zinc-800"
-                        >
-                            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-r from-blue-600 via-fuchsia-600 to-yellow-500 text-white shadow-lg transition-transform duration-500 group-hover:rotate-6">
-                                <Icon size={22}/>
+                <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+                    {coreSkills.map(({title, names, Icon}) => (
+                        <article key={title} className="min-w-0 rounded-xl border border-white/80 bg-white/75 p-3 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/75">
+                            <div className="mb-2 flex items-center gap-2">
+                                <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-blue-600 to-fuchsia-600 text-white">
+                                    <Icon size={16}/>
+                                </span>
+                                <h3 className="font-subheading mb-0 text-sm text-gray-950 dark:text-zinc-50">{title}</h3>
                             </div>
-                            <h3 className="font-subheading mb-2 text-lg text-gray-950 dark:text-zinc-50">{title}</h3>
-                            <p className="mb-0 text-sm leading-relaxed text-gray-600 dark:text-zinc-300">{detail}</p>
+                            <div className="flex flex-wrap gap-1.5">
+                                {names.map((name) => {
+                                    const skill = skills.find((item) => item.name === name);
+                                    return (
+                                        <span
+                                            key={name}
+                                            className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-2 py-1 text-[11px] font-semibold text-gray-700 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200"
+                                        >
+                                            {skill?.icon ? (
+                                                <img
+                                                    src={skill.icon}
+                                                    alt=""
+                                                    className="h-3.5 w-3.5 object-contain"
+                                                    loading="lazy"
+                                                    onError={(event) => {
+                                                        event.currentTarget.style.display = "none";
+                                                    }}
+                                                />
+                                            ) : (
+                                                <CheckCircle2 size={12} className="text-blue-600 dark:text-blue-300"/>
+                                            )}
+                                            {name}
+                                        </span>
+                                    );
+                                })}
+                            </div>
                         </article>
                     ))}
                 </div>
 
-                <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
-                    {projectCards.map((project) => (
-                        <article
-                            key={project.title}
-                            className="rounded-[1.5rem] border border-white/80 bg-white/75 p-5 shadow-sm backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 hover:translate-x-1 hover:bg-blue-50 dark:border-zinc-800 dark:bg-zinc-900/75 dark:hover:bg-zinc-800"
-                        >
-                            <p className="font-brand mb-2 text-sm uppercase tracking-[0.18em] text-gray-500 dark:text-zinc-400">
-                                Project Evidence
-                            </p>
-                            <h3 className="font-subheading mb-2 text-xl text-[#7c4dff] dark:text-yellow-300">
-                                {project.title}
-                            </h3>
-                            <p className="mb-0 text-sm leading-relaxed text-gray-600 dark:text-zinc-300">
-                                {project.desc}
-                            </p>
+                <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3">
+                    {projectHighlights.map(({title, detail, Icon}) => (
+                        <article key={title} className="flex gap-3 rounded-xl border border-white/80 bg-white/75 p-3 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/75">
+                            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-300">
+                                <Icon size={17}/>
+                            </span>
+                            <div>
+                                <h3 className="font-subheading mb-1 text-sm text-gray-950 dark:text-zinc-50">{title}</h3>
+                                <p className="mb-0 text-xs leading-relaxed text-gray-600 dark:text-zinc-300">{detail}</p>
+                            </div>
                         </article>
                     ))}
                 </div>
 
-                <div className="mt-8 flex flex-col items-center justify-between gap-5 rounded-[2rem] border border-white/80 bg-gradient-to-r from-blue-600 via-fuchsia-600 to-yellow-500 p-5 shadow-xl backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 hover:translate-x-1 dark:border-zinc-800 dark:bg-zinc-900/85 dark:hover:bg-zinc-800 md:flex-row md:p-6">
-                    <div>
-                        <p className="font-brand mb-1 text-sm uppercase tracking-[0.18em] text-white dark:text-zinc-400">
-                            Full Document
+                <motion.article
+                    initial={{opacity: 0, y: 16}}
+                    animate={{opacity: 1, y: 0}}
+                    transition={{duration: 0.6, delay: 0.12}}
+                    className="mt-4 grid grid-cols-1 gap-4 rounded-2xl border border-white/80 bg-white/75 p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/75 md:grid-cols-[0.72fr_1.28fr]"
+                >
+                    <a
+                        href="/images/course-completion-certificate.png"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group block overflow-hidden rounded-xl border border-blue-100 bg-white text-decoration-none shadow-sm transition-transform duration-1000 ease-out hover:-translate-y-1 dark:border-zinc-700 dark:bg-zinc-950"
+                        aria-label="Open Spring Boot 0 to 100 certificate"
+                    >
+                        <img
+                            src="/images/course-completion-certificate.png"
+                            alt="Manish Kumar Spring Boot 0 to 100 Cohort 3.0 certificate"
+                            loading="lazy"
+                            decoding="async"
+                            className="h-[150px] w-full object-cover object-top transition-transform duration-1000 ease-out group-hover:scale-[1.02]"
+                        />
+                    </a>
+                    <div className="flex flex-col justify-center">
+                        <div className="mb-2 flex items-center gap-2">
+                            <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-300">
+                                <Award size={18}/>
+                            </span>
+                            <div>
+                                <p className="font-brand mb-0.5 text-[10px] uppercase tracking-[0.14em] text-gray-500 dark:text-zinc-400">
+                                    Certification
+                                </p>
+                                <h3 className="font-subheading mb-0 text-sm text-gray-950 dark:text-zinc-50">
+                                    Spring Boot 0 to 100
+                                </h3>
+                            </div>
+                        </div>
+                        <p className="mb-2 text-xs leading-relaxed text-gray-600 dark:text-zinc-300">
+                            Completed the Cohort 3.0 backend development program from Coding Shuttle.
                         </p>
-                        <h2 className="font-subheading mb-1 text-2xl text-white dark:text-zinc-50">
-                            View online or download the PDF version.
-                        </h2>
-                        <p className="mb-0 text-sm leading-relaxed text-white dark:text-zinc-300">
-                            The preview opens in a new tab. The download button uses the direct Google Drive file download link.
-                        </p>
+                        <div className="mb-3 flex flex-wrap gap-1.5">
+                            {[
+                                "Java",
+                                "Spring Boot",
+                                "Spring Security",
+                                "REST APIs",
+                                "JPA",
+                                "Hibernate",
+                                "MySQL",
+                                "PostgreSQL",
+                                "Redis",
+                                "Docker",
+                                "Kafka",
+                                "Microservices",
+                                "AWS",
+                                "JUnit 5",
+                            ].map((tech) => {
+                                const skill = skills.find((item) => item.name === tech);
+                                return (
+                                    <span
+                                        key={tech}
+                                        className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50 px-2 py-1 text-[10px] font-semibold text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-300"
+                                    >
+                                        {skill?.icon ? (
+                                            <img
+                                                src={skill.icon}
+                                                alt=""
+                                                className="h-3.5 w-3.5 object-contain"
+                                                loading="lazy"
+                                            />
+                                        ) : (
+                                            <CheckCircle2 size={12} className="shrink-0"/>
+                                        )}
+                                        {tech}
+                                    </span>
+                                );
+                            })}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-3">
+                            <p className="mb-0 text-xs font-semibold text-gray-700 dark:text-zinc-300">
+                                Issued 26 January 2026
+                            </p>
+                            <a
+                                href="https://app.codingshuttle.com/certificate/verify/JTIIYJ9M"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 text-decoration-none hover:text-fuchsia-600 dark:text-blue-300 dark:hover:text-yellow-300"
+                            >
+                                <ExternalLink size={14}/>
+                                Verify certificate
+                            </a>
+                        </div>
                     </div>
+                </motion.article>
 
-                    <div className="flex w-full flex-col gap-3 sm:flex-row md:w-auto">
-                        <motion.a
-                            href={ResumeLink}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="font-brand group relative flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#7c4dff] via-blue-600 to-[#5c6bc0] px-6 py-3 text-sm uppercase tracking-wider text-white shadow-lg transition-all hover:shadow-[#7c4dff]/40 text-decoration-none sm:w-auto"
-                            whileHover={{scale: 1.02, y: -2}}
-                            whileTap={{scale: 0.98}}
-                        >
-                            <ExternalLink size={18}/>
-                            View Full Resume
-                        </motion.a>
-                        <a
-                            href={ResumeDownloadLink}
-                            download="Manish-Kumar-Resume.pdf"
-                            className="font-brand group flex w-full items-center justify-center gap-2 rounded-full border-2 border-gray-200 bg-white px-6 py-3 text-sm uppercase tracking-wider text-gray-700 shadow-sm transition-all hover:-translate-y-1 hover:border-blue-600 hover:text-blue-600 text-decoration-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:border-yellow-400 dark:hover:text-yellow-300 sm:w-auto"
-                        >
-                            <Download size={18}/>
-                            Download Resume
+                <div className="mt-5 flex flex-col items-center justify-between gap-3 rounded-2xl border border-blue-500/20 bg-gradient-to-r from-blue-600 via-fuchsia-600 to-yellow-500 p-4 text-white shadow-lg md:flex-row">
+                    <div>
+                        <p className="mb-1 text-xs uppercase tracking-[0.16em] text-white/80">Full Resume</p>
+                        <p className="mb-0 text-sm font-semibold">View or download the complete document.</p>
+                    </div>
+                    <div className="flex gap-2">
+                        <a href={ResumeLink} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-blue-700 text-decoration-none">
+                            <ExternalLink size={16}/>
+                            View
+                        </a>
+                        <a href={ResumeDownloadLink} download="Manish-Kumar-Resume.pdf" className="flex items-center gap-2 rounded-full border border-white/60 bg-white/10 px-4 py-2 text-sm font-semibold text-white text-decoration-none">
+                            <Download size={16}/>
+                            Download
                         </a>
                     </div>
                 </div>

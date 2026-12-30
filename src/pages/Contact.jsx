@@ -7,28 +7,31 @@ import {
     Clock3,
     Loader2,
     Mail,
-    MapPin,
     MessageCircle,
+    MapPin,
     Phone,
     Send,
-    ShieldCheck,
     Sparkles,
-    UserRoundCheck,
+    MapPinned,
+    UserRound,
+    AtSign,
+    MessageSquareText,
+    MailCheck,
 } from "lucide-react";
 import {useNavigate} from "react-router-dom";
 
 const contactStats = [
-    {label: "Primary Email", value: "Zoho Mail"},
-    {label: "Location", value: "Madhubani"},
-    {label: "Best Fit", value: "SDE Roles"},
-    {label: "Response", value: "Focused Reply"},
+    {label: "Primary Email", value: "Zoho Mail", Icon: MailCheck},
+    {label: "Location", value: "Madhubani", Icon: MapPinned},
+    {label: "Best Fit", value: "SDE Roles", Icon: BriefcaseBusiness},
+    {label: "Response", value: "Focused Reply", Icon: MessageSquareText},
 ];
 
 const contactLinks = [
     {
         label: "Email",
         value: "manishrajrnl@zohomail.in",
-        meta: "Best for roles, project briefs, and formal discussion.",
+        meta: "Roles and project briefs",
         href: "mailto:manishrajrnl@zohomail.in",
         Icon: Mail,
         color: "text-red-500",
@@ -36,7 +39,7 @@ const contactLinks = [
     {
         label: "Phone",
         value: "+91 9501421887",
-        meta: "Useful when the requirement is already clear.",
+        meta: "Clear requirements",
         href: "tel:+919501421887",
         Icon: Phone,
         color: "text-green-600",
@@ -44,28 +47,10 @@ const contactLinks = [
     {
         label: "WhatsApp",
         value: "Quick project discussion",
-        meta: "Fastest channel for short context and next steps.",
+        meta: "Quick discussion",
         href: "https://wa.me/919501421887",
         Icon: MessageCircle,
         color: "text-emerald-500",
-    },
-];
-
-const collaborationCards = [
-    {
-        title: "Backend Engineering",
-        text: "Spring Boot APIs, authentication, database-backed workflows, performance-aware service logic, and clean project structure.",
-        Icon: BriefcaseBusiness,
-    },
-    {
-        title: "Full-Stack Projects",
-        text: "React dashboards connected to real backend flows, practical documentation, responsive pages, and portfolio-grade presentation.",
-        Icon: UserRoundCheck,
-    },
-    {
-        title: "Review Context",
-        text: "Send the goal, stack, timeline, and current blockers so the conversation starts with useful technical detail.",
-        Icon: ShieldCheck,
     },
 ];
 
@@ -127,7 +112,7 @@ const Contact = () => {
     };
 
     return (
-        <section className="relative min-h-screen overflow-hidden bg-gray-100 px-0 py-12 pt-28 text-gray-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-100">
+        <section className="compact-page relative min-h-screen overflow-hidden bg-gray-100 px-0 py-8 pt-24 text-gray-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-100">
             <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
                 <div className="absolute -left-24 top-24 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl dark:bg-blue-500/15"></div>
                 <div className="absolute right-[-8%] top-44 h-96 w-96 rounded-full bg-fuchsia-500/10 blur-3xl dark:bg-fuchsia-500/15"></div>
@@ -135,78 +120,76 @@ const Contact = () => {
                 <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.035)_1px,transparent_1px)] bg-[size:34px_34px] opacity-45 dark:bg-[linear-gradient(rgba(255,255,255,0.055)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.055)_1px,transparent_1px)]"></div>
             </div>
 
-            <div className="relative z-10 mx-auto w-[90%] max-w-[1500px]">
-                <div className="mb-10 text-center">
-                    <h1 className="font-display mx-auto mb-5 max-w-5xl text-[40px] font-bold leading-tight text-gray-900 dark:text-zinc-50 md:text-5xl">
+            <div className="relative z-10 mx-auto w-[86%] max-w-[1280px]">
+                <div className="mb-5 text-center">
+                    <h1 className="compact-page-title font-display mx-auto mb-3 max-w-4xl text-[36px] font-bold leading-tight text-gray-900 dark:text-zinc-50 md:text-[44px]">
                         {"{Let's Build}"}
                         <span className="bg-gradient-to-r from-blue-600 via-fuchsia-600 to-yellow-500 bg-clip-text text-transparent drop-shadow-[0_0_14px_rgba(124,77,255,0.35)]">
                             {" "}Connect With Me{" "}
                         </span>
                         <span className="text-blue-600 dark:text-yellow-300">{"</>"}</span>
                     </h1>
-                    <p className="mx-auto max-w-4xl text-base leading-relaxed text-gray-600 dark:text-zinc-300 md:text-lg">
-                        Share the role, project goal, timeline, and technical context. I’m most interested
-                        in backend engineering, Spring Boot systems, full-stack dashboards, and practical
-                        product ideas that need clean execution.
+                    <p className="mx-auto max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-zinc-300">
+                        Share the role, project goal, timeline, and technical context.
                     </p>
                 </div>
 
-                <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-                    {contactStats.map((item) => (
+                <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+                    {contactStats.map(({label, value, Icon}) => (
                         <div
-                            key={item.label}
-                            className="rounded-2xl border border-white/80 bg-white/75 p-4 shadow-sm backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-1 hover:translate-x-1 dark:border-zinc-800 dark:bg-zinc-900/75"
+                            key={label}
+                            className="flex items-center gap-3 rounded-2xl border border-white/80 bg-white/75 p-3 shadow-sm backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/75"
                         >
-                            <p className="font-brand mb-1 text-sm uppercase tracking-[0.18em] text-gray-500 dark:text-zinc-400">
-                                {item.label}
-                            </p>
-                            <p className="font-subheading mb-0 bg-gradient-to-r from-blue-600 via-fuchsia-600 to-yellow-500 bg-clip-text text-lg text-transparent">
-                                {item.value}
-                            </p>
+                            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-300">
+                                <Icon size={17}/>
+                            </span>
+                            <div>
+                                <p className="font-brand mb-1 text-xs uppercase tracking-[0.14em] text-gray-500 dark:text-zinc-400">
+                                    {label}
+                                </p>
+                                <p className="font-subheading mb-0 bg-gradient-to-r from-blue-600 via-fuchsia-600 to-yellow-500 bg-clip-text text-sm text-transparent">
+                                    {value}
+                                </p>
+                            </div>
                         </div>
                     ))}
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 xl:grid-cols-[0.9fr_1.18fr_0.92fr]">
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-[0.78fr_1.22fr]">
                     <motion.aside
                         initial={{opacity: 0, y: 26}}
                         animate={{opacity: 1, y: 0}}
                         transition={{duration: 0.65}}
-                        className="space-y-6"
+                        className="space-y-3"
                     >
-                        <div className="rounded-[2rem] border border-white/80 bg-white/80 p-6 shadow-xl backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 hover:translate-x-1 dark:border-zinc-800 dark:bg-zinc-900/85">
-                            <div className="font-brand mb-5 inline-flex items-center gap-2 rounded-full border border-yellow-200 bg-yellow-50 px-4 py-2 text-sm uppercase tracking-[0.16em] text-yellow-800 dark:border-yellow-500/30 dark:bg-yellow-500/10 dark:text-yellow-300">
+                        <div className="rounded-2xl border border-white/80 bg-white/80 p-4 shadow-lg backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/85">
+                            <div className="font-brand mb-3 inline-flex items-center gap-2 rounded-full border border-yellow-200 bg-yellow-50 px-3 py-1.5 text-xs uppercase tracking-[0.14em] text-yellow-800 dark:border-yellow-500/30 dark:bg-yellow-500/10 dark:text-yellow-300">
                                 <Sparkles size={15}/>
                                 Contact Hub
                             </div>
-                            <h2 className="font-subheading mb-3 text-2xl tracking-tight text-gray-950 dark:text-zinc-50">
-                                Direct channels for focused conversations.
+                            <h2 className="font-subheading mb-2 text-lg text-gray-950 dark:text-zinc-50">
+                                Direct Channels
                             </h2>
-                            <p className="mb-6 text-base leading-relaxed text-gray-600 dark:text-zinc-300">
-                                I respond best when the message includes the purpose, expected outcome,
-                                current stack, and what decision needs to be made next.
-                            </p>
-
-                            <div className="space-y-3">
+                            <div className="space-y-2">
                                 {contactLinks.map(({label, value, meta, href, Icon, color}) => (
                                     <a
                                         key={label}
                                         href={href}
                                         target={href.startsWith("http") ? "_blank" : undefined}
                                         rel={href.startsWith("http") ? "noreferrer" : undefined}
-                                        className="group flex items-start gap-3 rounded-2xl border border-gray-100 bg-gray-50 p-4 text-decoration-none shadow-sm transition-all duration-500 ease-out hover:-translate-y-1 hover:translate-x-1 hover:bg-blue-50 dark:border-zinc-800 dark:bg-zinc-950/60 dark:hover:bg-zinc-900"
+                                        className="group flex items-center gap-3 rounded-xl border border-gray-100 bg-gray-50 p-3 text-decoration-none shadow-sm transition-colors hover:bg-blue-50 dark:border-zinc-800 dark:bg-zinc-950/60 dark:hover:bg-zinc-900"
                                     >
-                                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm dark:bg-zinc-900">
-                                            <Icon className={`${color} transition-transform duration-700 group-hover:rotate-[360deg]`} size={22}/>
+                                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm dark:bg-zinc-900">
+                                            <Icon className={color} size={18}/>
                                         </span>
                                         <span>
-                                            <span className="font-subheading block text-base text-gray-950 dark:text-zinc-50">
+                                            <span className="font-subheading block text-sm text-gray-950 dark:text-zinc-50">
                                                 {label}
                                             </span>
-                                            <span className="block text-sm font-semibold text-gray-700 dark:text-zinc-200">
+                                            <span className="block text-xs font-semibold text-gray-700 dark:text-zinc-200">
                                                 {value}
                                             </span>
-                                            <span className="mt-1 block text-sm leading-relaxed text-gray-500 dark:text-zinc-400">
+                                            <span className="block text-xs text-gray-500 dark:text-zinc-400">
                                                 {meta}
                                             </span>
                                         </span>
@@ -215,16 +198,15 @@ const Contact = () => {
                             </div>
                         </div>
 
-                        <div className="rounded-[2rem] border border-white/80 bg-white/80 p-5 shadow-xl backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 hover:translate-x-1 dark:border-zinc-800 dark:bg-zinc-900/85">
+                        <div className="rounded-2xl border border-white/80 bg-white/80 p-4 shadow-lg dark:border-zinc-800 dark:bg-zinc-900/85">
                             <div className="mb-3 flex items-center gap-2">
                                 <Clock3 className="text-blue-600 dark:text-yellow-300" size={20}/>
-                                <h3 className="font-subheading mb-0 text-2xl text-gray-950 dark:text-zinc-50">
-                                    Message Checklist
+                                <h3 className="font-subheading mb-0 text-lg text-gray-950 dark:text-zinc-50">
+                                    Include
                                 </h3>
                             </div>
-                            <p className="mb-0 text-sm leading-relaxed text-gray-600 dark:text-zinc-300">
-                                Include the role or project type, expected timeline, key technologies,
-                                and links to any existing code, design, or requirement document.
+                            <p className="mb-0 text-xs leading-relaxed text-gray-600 dark:text-zinc-300">
+                                Role or project type, timeline, technologies, and useful links.
                             </p>
                         </div>
                     </motion.aside>
@@ -234,7 +216,7 @@ const Contact = () => {
                         initial={{opacity: 0, y: 26}}
                         animate={{opacity: 1, y: 0}}
                         transition={{duration: 0.65, delay: 0.08}}
-                        className="rounded-[2rem] border border-white/80 bg-white/80 p-6 shadow-xl backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 hover:translate-x-1 dark:border-zinc-800 dark:bg-zinc-900/85 md:p-8"
+                        className="rounded-2xl border border-white/80 bg-white/80 p-4 shadow-lg backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-900/85"
                     >
                         <input
                             type="text"
@@ -244,23 +226,23 @@ const Contact = () => {
                             autoComplete="off"
                         />
 
-                        <div className="mb-7">
-                            <div className="font-brand mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm uppercase tracking-[0.16em] text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
+                        <div className="mb-4">
+                            <div className="font-brand mb-3 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs uppercase tracking-[0.14em] text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
                                 <Send size={15}/>
                                 Send Details
                             </div>
-                            <h2 className="font-subheading mb-3 text-2xl leading-tight text-gray-950 dark:text-zinc-50 md:text-3xl">
-                                Write a clear message and I’ll take it from there.
+                            <h2 className="font-subheading mb-2 text-lg text-gray-950 dark:text-zinc-50">
+                                Send a clear message.
                             </h2>
-                            <p className="mb-0 text-base leading-relaxed text-gray-600 dark:text-zinc-300">
-                                Mention whether this is a project, role, review, collaboration, or
-                                technical discussion. Clear requirements help me respond faster and more usefully.
+                            <p className="mb-0 text-xs leading-relaxed text-gray-600 dark:text-zinc-300">
+                                Add the project or role, stack, timeline, and expected outcome.
                             </p>
                         </div>
 
-                        <div className="mb-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-                            <div className="transition-all duration-500 ease-out hover:-translate-y-1 hover:translate-x-1">
-                                <label className="font-brand mb-1.5 block text-sm uppercase tracking-[0.16em] text-gray-700 dark:text-zinc-300">
+                        <div className="mb-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+                            <div>
+                                <label className="font-brand mb-1.5 flex items-center gap-2 text-sm uppercase tracking-[0.16em] text-gray-700 dark:text-zinc-300">
+                                    <UserRound size={14} className="text-blue-600 dark:text-blue-300"/>
                                     Full Name
                                 </label>
                                 <input
@@ -269,11 +251,12 @@ const Contact = () => {
                                     required
                                     disabled={isSending}
                                     placeholder="Enter your full name"
-                                    className="w-full rounded-2xl border border-gray-100 bg-gray-50 px-4 py-3 text-sm text-gray-900 shadow-inner transition-all duration-300 placeholder:text-gray-400 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/30 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-100"
+                                    className="w-full rounded-xl border border-gray-100 bg-gray-50 px-3 py-2.5 text-sm text-gray-900 shadow-inner focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/30 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-100"
                                 />
                             </div>
-                            <div className="transition-all duration-500 ease-out hover:-translate-y-1 hover:translate-x-1">
-                                <label className="font-brand mb-1.5 block text-sm uppercase tracking-[0.16em] text-gray-700 dark:text-zinc-300">
+                            <div>
+                                <label className="font-brand mb-1.5 flex items-center gap-2 text-sm uppercase tracking-[0.16em] text-gray-700 dark:text-zinc-300">
+                                    <AtSign size={14} className="text-blue-600 dark:text-blue-300"/>
                                     Email Address
                                 </label>
                                 <input
@@ -282,22 +265,23 @@ const Contact = () => {
                                     required
                                     disabled={isSending}
                                     placeholder="you@example.com"
-                                    className="w-full rounded-2xl border border-gray-100 bg-gray-50 px-4 py-3 text-sm text-gray-900 shadow-inner transition-all duration-300 placeholder:text-gray-400 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/30 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-100"
+                                    className="w-full rounded-xl border border-gray-100 bg-gray-50 px-3 py-2.5 text-sm text-gray-900 shadow-inner focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/30 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-100"
                                 />
                             </div>
                         </div>
 
-                        <div className="mb-6 transition-all duration-500 ease-out hover:-translate-y-1 hover:translate-x-1">
-                            <label className="font-brand mb-1.5 block text-sm uppercase tracking-[0.16em] text-gray-700 dark:text-zinc-300">
+                        <div className="mb-4">
+                            <label className="font-brand mb-1.5 flex items-center gap-2 text-sm uppercase tracking-[0.16em] text-gray-700 dark:text-zinc-300">
+                                <MessageSquareText size={14} className="text-blue-600 dark:text-blue-300"/>
                                 Message Context
                             </label>
                             <textarea
                                 name="message"
                                 required
-                                rows="9"
+                                rows="5"
                                 disabled={isSending}
-                                placeholder="Tell me the project goal, role details, stack, timeline, current blocker, or opportunity context."
-                                className="w-full resize-none rounded-2xl border border-gray-100 bg-gray-50 px-4 py-3 text-sm text-gray-900 shadow-inner transition-all duration-300 placeholder:text-gray-400 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/30 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-100"
+                                placeholder="Project goal, role, stack, timeline, or blocker."
+                                className="w-full resize-none rounded-xl border border-gray-100 bg-gray-50 px-3 py-2.5 text-sm text-gray-900 shadow-inner focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/30 dark:border-zinc-800 dark:bg-zinc-950/70 dark:text-zinc-100"
                             ></textarea>
                         </div>
 
@@ -337,41 +321,16 @@ const Contact = () => {
                             )}
                         </motion.button>
                     </motion.form>
+                </div>
 
-                    <motion.aside
-                        initial={{opacity: 0, y: 26}}
-                        animate={{opacity: 1, y: 0}}
-                        transition={{duration: 0.65, delay: 0.16}}
-                        className="space-y-6"
-                    >
-                        <div className="rounded-[2rem] border border-white/80 bg-white/80 p-6 shadow-xl backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 hover:translate-x-1 dark:border-zinc-800 dark:bg-zinc-900/85">
-                            <div className="mb-5 flex items-center gap-2">
-                                <BriefcaseBusiness className="text-blue-600 dark:text-yellow-300" size={22}/>
-                                <h2 className="font-subheading mb-0 text-2xl text-gray-950 dark:text-zinc-50">
-                                    Best Reasons to Reach Out
-                                </h2>
-                            </div>
-                            <div className="space-y-4">
-                                {collaborationCards.map(({title, text, Icon}) => (
-                                    <div
-                                        key={title}
-                                        className="rounded-2xl border border-gray-100 bg-gray-50 p-4 transition-all duration-500 ease-out hover:-translate-y-1 hover:translate-x-1 hover:bg-blue-50 dark:border-zinc-800 dark:bg-zinc-950/60 dark:hover:bg-zinc-900"
-                                    >
-                                        <div className="mb-2 flex items-center gap-2">
-                                            <Icon size={18} className="text-green-600 dark:text-green-400"/>
-                                            <h3 className="font-subheading mb-0 text-base text-gray-950 dark:text-zinc-50">
-                                                {title}
-                                            </h3>
-                                        </div>
-                                        <p className="mb-0 text-sm leading-relaxed text-gray-600 dark:text-zinc-300">
-                                            {text}
-                                        </p>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="overflow-hidden rounded-[2rem] border border-white/80 bg-white/80 shadow-xl backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 hover:translate-x-1 dark:border-zinc-800 dark:bg-zinc-900/85">
+                <motion.div
+                    initial={{opacity: 0, y: 16}}
+                    animate={{opacity: 1, y: 0}}
+                    transition={{duration: 0.65, delay: 0.12}}
+                    className="mt-4 w-full overflow-hidden rounded-2xl border border-white/80 bg-white/80 shadow-lg dark:border-zinc-800 dark:bg-zinc-900/85"
+                    aria-label="Location map"
+                >
+                         <div className="overflow-hidden rounded-[2rem] border border-white/80 bg-white/80 shadow-xl backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 hover:translate-x-1 dark:border-zinc-800 dark:bg-zinc-900/85">
                             <div className="font-brand flex items-center gap-2 px-5 py-4 text-sm text-gray-900 transition-all duration-500 ease-out hover:-translate-y-1 hover:translate-x-1 dark:text-zinc-100">
                                 <MapPin className="text-blue-600 dark:text-yellow-300" size={22}/>
                                 Madhubani, Bihar
@@ -387,8 +346,7 @@ const Contact = () => {
                                 />
                             </div>
                         </div>
-                    </motion.aside>
-                </div>
+                </motion.div>
             </div>
         </section>
     );
