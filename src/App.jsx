@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import {lazy, Suspense, useEffect, useState} from "react";
 import NavBar from "./components/NavBar";
 import Footer from "./components/Footer.jsx";
+import {themes} from "./utils/themes";
 
 import { Navigate } from "react-router-dom";
 
@@ -19,7 +20,7 @@ const getInitialTheme = () => {
     }
 
     const savedTheme = window.localStorage.getItem("portfolio-theme");
-    if (savedTheme === "dark" || savedTheme === "light") {
+    if (themes.some(({id}) => id === savedTheme)) {
         return savedTheme;
     }
 
@@ -31,18 +32,17 @@ function App() {
 
     useEffect(() => {
         const root = document.documentElement;
-        root.classList.toggle("dark", theme === "dark");
-        root.style.colorScheme = theme;
+        const lightThemeIds = ["light", "sakura", "ivory", "mint", "sky", "peach"];
+        const isDarkTheme = !lightThemeIds.includes(theme);
+        root.classList.toggle("dark", isDarkTheme);
+        root.dataset.theme = theme;
+        root.style.colorScheme = isDarkTheme ? "dark" : "light";
         window.localStorage.setItem("portfolio-theme", theme);
     }, [theme]);
 
-    const toggleTheme = () => {
-        setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
-    };
-
     return (
         <Router>
-            <NavBar theme={theme} onToggleTheme={toggleTheme} />
+            <NavBar theme={theme} onThemeChange={setTheme} />
             <main className="app-shell bg-white text-gray-950 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-100 dark:[&_.bg-white]:bg-zinc-900 dark:[&_.bg-gray-50]:bg-zinc-900 dark:[&_.bg-gray-100]:bg-zinc-950 dark:[&_.bg-gray-200]:bg-zinc-900 dark:[&_.bg-gray-300]:bg-zinc-950 dark:[&_.text-gray-950]:text-zinc-50 dark:[&_.text-gray-900]:text-zinc-50 dark:[&_.text-gray-800]:text-zinc-100 dark:[&_.text-gray-700]:text-zinc-300 dark:[&_.text-gray-600]:text-zinc-300 dark:[&_.text-gray-500]:text-zinc-400 dark:[&_.border-gray-100]:border-zinc-800 dark:[&_.border-gray-300]:border-zinc-700 dark:[&_.border-gray-400]:border-zinc-700">
                 <Suspense fallback={<div className="min-h-screen bg-white pt-28 text-center text-sm font-semibold text-gray-500 dark:bg-zinc-950 dark:text-zinc-400">Loading portfolio...</div>}>
                     <Routes>

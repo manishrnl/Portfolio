@@ -3,6 +3,313 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+    --page-bg: #ffffff;
+    --surface-bg: #f8fafc;
+    --surface-strong: #ffffff;
+    --text-main: #09090b;
+    --text-muted: #52525b;
+}
+
+:root[data-theme="dark"] {
+    --page-bg: #09090b;
+    --surface-bg: #18181b;
+    --surface-strong: #09090b;
+    --text-main: #fafafa;
+    --text-muted: #a1a1aa;
+}
+
+:root[data-theme="aurora"] {
+    --page-bg: #07111f;
+    --surface-bg: #0d1b2a;
+    --surface-strong: #102a43;
+    --text-main: #ecfeff;
+    --text-muted: #a5f3fc;
+}
+
+:root[data-theme="cyber"] {
+    --page-bg: #09050f;
+    --surface-bg: #170c24;
+    --surface-strong: #24102e;
+    --text-main: #faf5ff;
+    --text-muted: #d8b4fe;
+}
+
+:root[data-theme="ocean"] {
+    --page-bg: #061822;
+    --surface-bg: #0b2633;
+    --surface-strong: #103849;
+    --text-main: #ecfeff;
+    --text-muted: #67e8f9;
+}
+
+:root[data-theme="sunset"] {
+    --page-bg: #1b0d12;
+    --surface-bg: #32151d;
+    --surface-strong: #4a1d28;
+    --text-main: #fff7ed;
+    --text-muted: #fdba74;
+}
+
+:root[data-theme="forest"] {
+    --page-bg: #09140e;
+    --surface-bg: #102319;
+    --surface-strong: #173327;
+    --text-main: #f0fdf4;
+    --text-muted: #86efac;
+}
+
+:root[data-theme="sakura"] {
+    --page-bg: #fff8fc;
+    --surface-bg: #fff1f8;
+    --surface-strong: #ffffff;
+    --text-main: #4a2038;
+    --text-muted: #9d587c;
+}
+
+:root[data-theme="ivory"] {
+    --page-bg: #fffdf7;
+    --surface-bg: #faf6e9;
+    --surface-strong: #ffffff;
+    --text-main: #3f3522;
+    --text-muted: #88785a;
+}
+
+:root[data-theme="mint"] {
+    --page-bg: #f4fff9;
+    --surface-bg: #e9f8f0;
+    --surface-strong: #ffffff;
+    --text-main: #17382a;
+    --text-muted: #4f8068;
+}
+
+:root[data-theme="sky"] {
+    --page-bg: #f5faff;
+    --surface-bg: #eaf4ff;
+    --surface-strong: #ffffff;
+    --text-main: #18304d;
+    --text-muted: #57769a;
+}
+
+:root[data-theme="peach"] {
+    --page-bg: #fffaf6;
+    --surface-bg: #fff0e7;
+    --surface-strong: #ffffff;
+    --text-main: #4b2b20;
+    --text-muted: #9b6954;
+}
+
+body {
+    background: var(--page-bg);
+    color: var(--text-main);
+}
+
+.app-shell {
+    background: var(--page-bg) !important;
+    color: var(--text-main) !important;
+}
+
+:root:not([data-theme="light"]) .app-shell,
+:root:not([data-theme="light"]) footer {
+    color: var(--text-main);
+}
+
+:root[data-theme="aurora"] header nav,
+:root[data-theme="cyber"] header nav,
+:root[data-theme="ocean"] header nav,
+:root[data-theme="sunset"] header nav,
+:root[data-theme="forest"] header nav {
+    background: color-mix(in srgb, var(--surface-strong) 92%, transparent) !important;
+    border-color: color-mix(in srgb, var(--text-muted) 22%, transparent) !important;
+}
+
+:root[data-theme="aurora"] .app-shell .bg-white,
+:root[data-theme="cyber"] .app-shell .bg-white,
+:root[data-theme="ocean"] .app-shell .bg-white,
+:root[data-theme="sunset"] .app-shell .bg-white,
+:root[data-theme="forest"] .app-shell .bg-white {
+    background-color: var(--surface-strong) !important;
+}
+
+:root[data-theme="aurora"] .app-shell .bg-gray-50,
+:root[data-theme="aurora"] .app-shell .bg-gray-100,
+:root[data-theme="aurora"] .app-shell .bg-gray-200,
+:root[data-theme="aurora"] .app-shell .bg-gray-300,
+:root[data-theme="cyber"] .app-shell .bg-gray-50,
+:root[data-theme="cyber"] .app-shell .bg-gray-100,
+:root[data-theme="cyber"] .app-shell .bg-gray-200,
+:root[data-theme="cyber"] .app-shell .bg-gray-300,
+:root[data-theme="ocean"] .app-shell .bg-gray-50,
+:root[data-theme="ocean"] .app-shell .bg-gray-100,
+:root[data-theme="ocean"] .app-shell .bg-gray-200,
+:root[data-theme="ocean"] .app-shell .bg-gray-300,
+:root[data-theme="sunset"] .app-shell .bg-gray-50,
+:root[data-theme="sunset"] .app-shell .bg-gray-100,
+:root[data-theme="sunset"] .app-shell .bg-gray-200,
+:root[data-theme="sunset"] .app-shell .bg-gray-300,
+:root[data-theme="forest"] .app-shell .bg-gray-50,
+:root[data-theme="forest"] .app-shell .bg-gray-100,
+:root[data-theme="forest"] .app-shell .bg-gray-200,
+:root[data-theme="forest"] .app-shell .bg-gray-300 {
+    background-color: var(--surface-bg) !important;
+}
+
+:root[data-theme="aurora"] .app-shell :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="cyber"] .app-shell :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="ocean"] .app-shell :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="sunset"] .app-shell :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="forest"] .app-shell :is(.text-gray-950, .text-gray-900, .text-gray-800) {
+    color: var(--text-main) !important;
+}
+
+:root[data-theme="aurora"] .app-shell :is(.text-gray-700, .text-gray-600, .text-gray-500),
+:root[data-theme="cyber"] .app-shell :is(.text-gray-700, .text-gray-600, .text-gray-500),
+:root[data-theme="ocean"] .app-shell :is(.text-gray-700, .text-gray-600, .text-gray-500),
+:root[data-theme="sunset"] .app-shell :is(.text-gray-700, .text-gray-600, .text-gray-500),
+:root[data-theme="forest"] .app-shell :is(.text-gray-700, .text-gray-600, .text-gray-500) {
+    color: var(--text-muted) !important;
+}
+
+:root[data-theme="aurora"] .app-shell :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-400),
+:root[data-theme="cyber"] .app-shell :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-400),
+:root[data-theme="ocean"] .app-shell :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-400),
+:root[data-theme="sunset"] .app-shell :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-400),
+:root[data-theme="forest"] .app-shell :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-400) {
+    border-color: color-mix(in srgb, var(--text-muted) 24%, transparent) !important;
+}
+
+:root[data-theme="aurora"] footer,
+:root[data-theme="cyber"] footer,
+:root[data-theme="ocean"] footer,
+:root[data-theme="sunset"] footer,
+:root[data-theme="forest"] footer {
+    background-color: var(--page-bg) !important;
+    color: var(--text-main) !important;
+}
+
+:root[data-theme="aurora"] footer :is(.bg-white, .bg-gray-100),
+:root[data-theme="cyber"] footer :is(.bg-white, .bg-gray-100),
+:root[data-theme="ocean"] footer :is(.bg-white, .bg-gray-100),
+:root[data-theme="sunset"] footer :is(.bg-white, .bg-gray-100),
+:root[data-theme="forest"] footer :is(.bg-white, .bg-gray-100) {
+    background-color: var(--surface-strong) !important;
+}
+
+:root[data-theme="aurora"] footer :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="cyber"] footer :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="ocean"] footer :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="sunset"] footer :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="forest"] footer :is(.text-gray-950, .text-gray-900, .text-gray-800) {
+    color: var(--text-main) !important;
+}
+
+:root[data-theme="aurora"] footer :is(.text-gray-700, .text-gray-600, .text-gray-500),
+:root[data-theme="cyber"] footer :is(.text-gray-700, .text-gray-600, .text-gray-500),
+:root[data-theme="ocean"] footer :is(.text-gray-700, .text-gray-600, .text-gray-500),
+:root[data-theme="sunset"] footer :is(.text-gray-700, .text-gray-600, .text-gray-500),
+:root[data-theme="forest"] footer :is(.text-gray-700, .text-gray-600, .text-gray-500) {
+    color: var(--text-muted) !important;
+}
+
+:root[data-theme="sakura"] header nav,
+:root[data-theme="ivory"] header nav,
+:root[data-theme="mint"] header nav,
+:root[data-theme="sky"] header nav,
+:root[data-theme="peach"] header nav {
+    background: color-mix(in srgb, var(--surface-strong) 92%, transparent) !important;
+    border-color: color-mix(in srgb, var(--text-muted) 20%, transparent) !important;
+}
+
+:root[data-theme="sakura"] .app-shell,
+:root[data-theme="ivory"] .app-shell,
+:root[data-theme="mint"] .app-shell,
+:root[data-theme="sky"] .app-shell,
+:root[data-theme="peach"] .app-shell {
+    background: var(--page-bg) !important;
+    color: var(--text-main) !important;
+}
+
+:root[data-theme="sakura"] .app-shell :is(.bg-white, .bg-gray-50, .bg-gray-100, .bg-gray-200, .bg-gray-300),
+:root[data-theme="ivory"] .app-shell :is(.bg-white, .bg-gray-50, .bg-gray-100, .bg-gray-200, .bg-gray-300),
+:root[data-theme="mint"] .app-shell :is(.bg-white, .bg-gray-50, .bg-gray-100, .bg-gray-200, .bg-gray-300),
+:root[data-theme="sky"] .app-shell :is(.bg-white, .bg-gray-50, .bg-gray-100, .bg-gray-200, .bg-gray-300),
+:root[data-theme="peach"] .app-shell :is(.bg-white, .bg-gray-50, .bg-gray-100, .bg-gray-200, .bg-gray-300) {
+    background-color: var(--surface-strong) !important;
+}
+
+:root[data-theme="sakura"] .app-shell :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="ivory"] .app-shell :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="mint"] .app-shell :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="sky"] .app-shell :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="peach"] .app-shell :is(.text-gray-950, .text-gray-900, .text-gray-800) {
+    color: var(--text-main) !important;
+}
+
+:root[data-theme="sakura"] .app-shell :is(.text-gray-700, .text-gray-600, .text-gray-500),
+:root[data-theme="ivory"] .app-shell :is(.text-gray-700, .text-gray-600, .text-gray-500),
+:root[data-theme="mint"] .app-shell :is(.text-gray-700, .text-gray-600, .text-gray-500),
+:root[data-theme="sky"] .app-shell :is(.text-gray-700, .text-gray-600, .text-gray-500),
+:root[data-theme="peach"] .app-shell :is(.text-gray-700, .text-gray-600, .text-gray-500) {
+    color: var(--text-muted) !important;
+}
+
+:root[data-theme="sakura"] .app-shell :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-400),
+:root[data-theme="ivory"] .app-shell :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-400),
+:root[data-theme="mint"] .app-shell :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-400),
+:root[data-theme="sky"] .app-shell :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-400),
+:root[data-theme="peach"] .app-shell :is(.border-gray-100, .border-gray-200, .border-gray-300, .border-gray-400) {
+    border-color: color-mix(in srgb, var(--text-muted) 20%, transparent) !important;
+}
+
+:root[data-theme="sakura"] footer,
+:root[data-theme="ivory"] footer,
+:root[data-theme="mint"] footer,
+:root[data-theme="sky"] footer,
+:root[data-theme="peach"] footer {
+    background: var(--page-bg) !important;
+    color: var(--text-main) !important;
+}
+
+:root[data-theme="sakura"] footer :is(.bg-white, .bg-gray-100),
+:root[data-theme="ivory"] footer :is(.bg-white, .bg-gray-100),
+:root[data-theme="mint"] footer :is(.bg-white, .bg-gray-100),
+:root[data-theme="sky"] footer :is(.bg-white, .bg-gray-100),
+:root[data-theme="peach"] footer :is(.bg-white, .bg-gray-100) {
+    background-color: var(--surface-strong) !important;
+}
+
+:root[data-theme="sakura"] footer :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="ivory"] footer :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="mint"] footer :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="sky"] footer :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="peach"] footer :is(.text-gray-950, .text-gray-900, .text-gray-800),
+:root[data-theme="sakura"] footer :is(.text-gray-700, .text-gray-600, .text-gray-500),
+:root[data-theme="ivory"] footer :is(.text-gray-700, .text-gray-600, .text-gray-500),
+:root[data-theme="mint"] footer :is(.text-gray-700, .text-gray-600, .text-gray-500),
+:root[data-theme="sky"] footer :is(.text-gray-700, .text-gray-600, .text-gray-500),
+:root[data-theme="peach"] footer :is(.text-gray-700, .text-gray-600, .text-gray-500) {
+    color: var(--text-muted) !important;
+}
+
+.theme-control,
+.theme-menu,
+.theme-menu button {
+    background-color: var(--surface-strong);
+}
+
+.theme-swatch[data-swatch="light"] { background: linear-gradient(135deg, #fff 50%, #e5e7eb 50%); }
+.theme-swatch[data-swatch="dark"] { background: #09090b; }
+.theme-swatch[data-swatch="aurora"] { background: linear-gradient(135deg, #22d3ee, #8b5cf6); }
+.theme-swatch[data-swatch="cyber"] { background: linear-gradient(135deg, #f472b6, #22d3ee); }
+.theme-swatch[data-swatch="ocean"] { background: linear-gradient(135deg, #38bdf8, #14b8a6); }
+.theme-swatch[data-swatch="sunset"] { background: linear-gradient(135deg, #fb7185, #f59e0b); }
+.theme-swatch[data-swatch="forest"] { background: linear-gradient(135deg, #4ade80, #22c55e); }
+.theme-swatch[data-swatch="sakura"] { background: linear-gradient(135deg, #fff1f8, #ec4899); }
+.theme-swatch[data-swatch="ivory"] { background: linear-gradient(135deg, #fffdf7, #d6b98c); }
+.theme-swatch[data-swatch="mint"] { background: linear-gradient(135deg, #f4fff9, #34d399); }
+.theme-swatch[data-swatch="sky"] { background: linear-gradient(135deg, #f5faff, #60a5fa); }
+.theme-swatch[data-swatch="peach"] { background: linear-gradient(135deg, #fffaf6, #fb923c); }
+
 html,
 body,
 #root {
